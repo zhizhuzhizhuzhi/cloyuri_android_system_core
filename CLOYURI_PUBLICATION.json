@@ -1,0 +1,14 @@
+{
+  "path": "system/core",
+  "repository": "cloyuri_android_system_core",
+  "source_revision": "f474e847d99e8ead8f5d137dd0d62472b781a6e5",
+  "history": "current source snapshot; upstream ancestry is not included",
+  "excluded_files": [],
+  "verified_upstream_test_keys": [
+    {
+      "path": "trusty/keymaster/set_attestation_key/keymaster_soft_attestation_keys.xml",
+      "blob": "fce2ac2191b5a3bf699f69012cf5264a6a09d4f2",
+      "verification": "identical object in original platform upstream repository"
+    }
+  ]
+}
