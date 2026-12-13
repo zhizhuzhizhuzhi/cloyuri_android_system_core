@@ -386,7 +386,9 @@ Status GateKeeperProxy::verifyChallenge(int32_t userId, int64_t challenge,
         AidlGatekeeperVerifyResp rsp;
         auto result = aidl_hw_device->verify(hw_userId, challenge, curPwdHandle, enteredPwd, &rsp);
         if (!result.isOk()) {
-            LOG(ERROR) << "verify transaction failed";
+            LOG(ERROR) << "AIDL verify failed: exception=" << result.getExceptionCode()
+                       << " serviceSpecific=" << result.getServiceSpecificError()
+                       << " transport=" << result.getStatus();
             return GK_ERROR;
         }
         if (rsp.statusCode >= AidlIGatekeeper::STATUS_OK) {
