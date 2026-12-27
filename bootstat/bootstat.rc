@@ -72,11 +72,11 @@ on property:sys.boot_completed=1 && property:sys.bootstat.first_boot_completed=0
     exec_background - system log -- /system/bin/bootstat --record_boot_complete --record_boot_reason --record_time_since_factory_reset -l
     setprop sys.bootstat.first_boot_completed 1
 
-# Fuxi: collect bounded local boot evidence without blocking init.
-on post-fs-data && property:ro.product.device=fuxi
+# Collect bounded local boot evidence without blocking init.
+on post-fs-data && property:ro.cloyuri.boot_evidence=1
     mkdir /data/misc/cloyuri_boot_evidence 0700 root root
     restorecon /data/misc/cloyuri_boot_evidence
     exec_background - root root -- /system/bin/bootstat --cloyuri-boot-evidence-early
 
-on property:sys.bootstat.first_boot_completed=1 && property:ro.product.device=fuxi
+on property:sys.bootstat.first_boot_completed=1 && property:ro.cloyuri.boot_evidence=1
     exec_background - root root -- /system/bin/bootstat --cloyuri-boot-evidence-complete

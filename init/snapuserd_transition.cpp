@@ -22,6 +22,7 @@
 #include <sys/xattr.h>
 #include <unistd.h>
 
+#include <algorithm>
 #include <filesystem>
 #include <string>
 #include <string_view>
@@ -265,6 +266,14 @@ void SnapuserdSelinuxHelper::StartTransition() {
     if (!sm_->PrepareSnapuserdArgsForSelinux(&argv_)) {
         LOG(FATAL) << "Could not perform selinux transition";
     }
+#ifdef INIT_LEGACY_DM_USER_SNAPUSERD
+    // SELinux transition re-execs the ramdisk binary via FIRST_STAGE_SNAPUSERD_FD.
+    // Older dm-user-only daemons reject the negative form of the new ublk flag.
+    auto legacy_flag = std::find(argv_.begin(), argv_.end(), "-noublk");
+    if (legacy_flag != argv_.end()) {
+        argv_.erase(legacy_flag);
+    }
+#endif
     // Check if we are going to use ublk path and save it so
     // we can re-use decision than checking again.
     using_ublk_ = std::any_of(argv_.begin(), argv_.end(),

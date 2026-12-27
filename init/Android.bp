@@ -232,6 +232,10 @@ cc_library_headers {
 
 cc_defaults {
     name: "libinit_defaults",
+    cflags: select(soong_config_variable("libinit", "legacy_dm_user_snapuserd"), {
+        true: ["-DINIT_LEGACY_DM_USER_SNAPUSERD"],
+        default: [],
+    }),
     recovery_available: true,
     defaults: [
         "init_defaults",

@@ -337,7 +337,7 @@ std::string Filter(std::string_view console) {
 }
 
 int Capture(bool complete, PropertyReader property) {
-    if (geteuid() != 0 || property("ro.product.device") != "fuxi") return 0;
+    if (geteuid() != 0 || property("ro.cloyuri.boot_evidence") != "1") return 0;
     alarm(4);
     umask(077);
     std::string id = ReadBounded(AT_FDCWD, "/proc/sys/kernel/random/boot_id", 64);
